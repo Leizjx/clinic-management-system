@@ -1,0 +1,29 @@
+import { Controller, Get, Post, Body, Query, ParseIntPipe } from '@nestjs/common';
+import { AppointmentsService } from './appointments.service';
+import { CreateAppointmentDto } from './dto/create-appointment.dto';
+
+@Controller('appointments')
+export class AppointmentsController {
+  constructor(private readonly appointmentsService: AppointmentsService) { }
+
+  @Post()
+  create(@Body() createAppointmentDto: CreateAppointmentDto) {
+    return this.appointmentsService.create(createAppointmentDto);
+  }
+  @Get()
+  findAll(
+    @Query('doctorId', new ParseIntPipe({ optional: true }))
+    doctorId?: number,
+
+    @Query('patientId', new ParseIntPipe({ optional: true }))
+    patientId?: number,
+
+    @Query('status') status?: string,
+  ) {
+    return this.appointmentsService.findAll(
+      doctorId,
+      patientId,
+      status,
+    );
+  }
+}
