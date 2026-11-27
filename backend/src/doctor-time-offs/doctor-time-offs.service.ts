@@ -1,6 +1,5 @@
 import { Injectable, BadRequestException, NotFoundException, ConflictException } from '@nestjs/common';
 import { CreateDoctorTimeOffDto } from './dto/create-doctor-time-off.dto';
-import { UpdateDoctorTimeOffDto } from './dto/update-doctor-time-off.dto';
 import { PrismaService } from '../prisma/schema.service';
 import { TimeOffStatus } from '@prisma/client';
 

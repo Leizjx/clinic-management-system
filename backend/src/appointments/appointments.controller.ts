@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Body, Query, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Query, ParseIntPipe, Patch, Param, ParseEnumPipe } from '@nestjs/common';
 import { AppointmentsService } from './appointments.service';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { ApiQuery } from '@nestjs/swagger';
+import { AppointmentStatus } from '@prisma/client';
 @Controller('appointments')
 export class AppointmentsController {
   constructor(private readonly appointmentsService: AppointmentsService) { }
@@ -12,7 +13,7 @@ export class AppointmentsController {
   }
   @ApiQuery({ name: 'doctorId', required: false, type: Number })
   @ApiQuery({ name: 'patientId', required: false, type: Number })
-  @ApiQuery({ name: 'status', required: false, type: String })
+  @ApiQuery({ name: 'status', required: false, enum: AppointmentStatus })
   @ApiQuery({ name: 'date', required: false, type: String })
   @Get()
   findAll(
@@ -22,7 +23,8 @@ export class AppointmentsController {
     @Query('patientId', new ParseIntPipe({ optional: true }))
     patientId?: number,
 
-    @Query('status') status?: string,
+    @Query('status', new ParseEnumPipe(AppointmentStatus, { optional: true }))
+    status?: AppointmentStatus,
 
     @Query('date') date?: string,
   ) {
@@ -32,5 +34,15 @@ export class AppointmentsController {
       status,
       date,
     );
+  }
+  @Patch(':id/confirm')
+  confirm(
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    return this.appointmentsService.confirm(id);
+  }
+  @Patch(':id/cancel')
+  cancel(@Param('id', ParseIntPipe) id: number) {
+    return this.appointmentsService.cancel(id);
   }
 }

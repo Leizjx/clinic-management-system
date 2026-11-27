@@ -38,9 +38,16 @@ model Appointment {
   doctorId        Int
   appointmentDate DateTime
   durationMinutes Int      @default(30)
-  status          String   @default("PENDING")
+  status AppointmentStatus @default(PENDING)
   patient         Patient  @relation(fields: [patientId], references: [id])
   doctor          Doctor   @relation(fields: [doctorId], references: [id])
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
 }
 
 enum TimeOffStatus {
