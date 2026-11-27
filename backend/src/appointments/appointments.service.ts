@@ -122,12 +122,39 @@ export class AppointmentsService {
     doctorId?: number,
     patientId?: number,
     status?: string,
+    date?: string,
   ) {
+    let dateFilter = {};
+
+    if (date) {
+      const startOfDay = new Date(`${date}T00:00:00+07:00`);
+
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        Number.isNaN(startOfDay.getTime()) ||
+        startOfDay.toISOString().slice(0, 10) === ''
+      ) {
+        throw new BadRequestException('Ngày khám không hợp lệ');
+      }
+
+      const endOfDay = new Date(
+        startOfDay.getTime() + 24 * 60 * 60 * 1000,
+      );
+
+      dateFilter = {
+        appointmentDate: {
+          gte: startOfDay,
+          lt: endOfDay,
+        },
+      };
+    }
+
     return this.prisma.appointment.findMany({
       where: {
         ...(doctorId !== undefined ? { doctorId } : {}),
         ...(patientId !== undefined ? { patientId } : {}),
         ...(status ? { status } : {}),
+        ...dateFilter,
       },
       include: {
         patient: true,
