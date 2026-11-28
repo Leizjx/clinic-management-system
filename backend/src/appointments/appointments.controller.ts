@@ -45,4 +45,13 @@ export class AppointmentsController {
   cancel(@Param('id', ParseIntPipe) id: number) {
     return this.appointmentsService.cancel(id);
   }
+  @Patch(':id/complete')
+  complete(
+    @Param('id', ParseIntPipe) id: number) {
+    return this.appointmentsService.complete(id);
+  }
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.appointmentsService.findOne(id);
+  }
 }

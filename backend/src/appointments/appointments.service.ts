@@ -285,4 +285,42 @@ export class AppointmentsService {
       },
     });
   }
+  async complete(id: number) {
+    // 1. Tìm lịch hẹn theo ID
+    const appointment = await this.prisma.appointment.findUnique({
+      where: { id },
+    });
+    // 2. Không tồn tại -> 404
+    if (!appointment) {
+      throw new NotFoundException('Không tồn tại')
+    }
+    // 3. Chỉ cho phép CONFIRMED -> 409 nếu sai
+    if (appointment.status !== AppointmentStatus.CONFIRMED) {
+      throw new ConflictException('Chỉ có thể hoàn thành lịch hẹn đã xác nhận',
+
+      );
+    }
+    // 4. Cập nhật thành AppointmentStatus.COMPLETED
+    return this.prisma.appointment.update({
+      where: { id },
+      data: {
+        status: AppointmentStatus.COMPLETED,
+      },
+    });
+  }
+  async findOne(id: number) {
+    const appointment = await this.prisma.appointment.findUnique({
+      where: { id },
+      include: {
+        patient: true,
+        doctor: true,
+      },
+    });
+
+    if (!appointment) {
+      throw new NotFoundException('Không tìm thấy lịch hẹn');
+    }
+
+    return appointment;
+  }
 }

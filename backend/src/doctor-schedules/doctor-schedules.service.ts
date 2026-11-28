@@ -1,6 +1,5 @@
 import { Injectable, BadRequestException, NotFoundException, ConflictException } from '@nestjs/common';
 import { CreateDoctorScheduleDto } from './dto/create-doctor-schedule.dto';
-import { UpdateDoctorScheduleDto } from './dto/update-doctor-schedule.dto';
 import { PrismaService } from 'src/prisma/schema.service';
 @Injectable()
 export class DoctorSchedulesService {

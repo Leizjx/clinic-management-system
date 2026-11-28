@@ -1,7 +1,6 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, ParseIntPipe } from '@nestjs/common';
 import { DoctorSchedulesService } from './doctor-schedules.service';
 import { CreateDoctorScheduleDto } from './dto/create-doctor-schedule.dto';
-import { UpdateDoctorScheduleDto } from './dto/update-doctor-schedule.dto';
 
 @Controller('doctor-schedules')
 export class DoctorSchedulesController {
