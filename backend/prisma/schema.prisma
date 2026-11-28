@@ -30,17 +30,18 @@ model Doctor {
   appointments    Appointment[]
   timeOffRequests DoctorTimeOff[]
   schedules       DoctorSchedule[]
+  user            User?
 }
 
 model Appointment {
-  id              Int      @id @default(autoincrement())
+  id              Int               @id @default(autoincrement())
   patientId       Int
   doctorId        Int
   appointmentDate DateTime
-  durationMinutes Int      @default(30)
-  status AppointmentStatus @default(PENDING)
-  patient         Patient  @relation(fields: [patientId], references: [id])
-  doctor          Doctor   @relation(fields: [doctorId], references: [id])
+  durationMinutes Int               @default(30)
+  status          AppointmentStatus @default(PENDING)
+  patient         Patient           @relation(fields: [patientId], references: [id])
+  doctor          Doctor            @relation(fields: [doctorId], references: [id])
 }
 
 enum AppointmentStatus {
@@ -83,4 +84,42 @@ model DoctorSchedule {
   doctor Doctor @relation(fields: [doctorId], references: [id])
 
   @@index([doctorId, dayOfWeek])
+}
+
+enum Role {
+  ADMIN
+  RECEPTIONIST
+  DOCTOR
+  PHARMACIST
+  CASHIER
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  email        String  @unique
+  passwordHash String
+  role         Role
+  isActive     Boolean @default(true)
+
+  doctorId Int?    @unique
+  doctor   Doctor? @relation(fields: [doctorId], references: [id])
+
+  sessions RefreshSession[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RefreshSession {
+  id        String    @id @default(uuid())
+  userId    Int
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
