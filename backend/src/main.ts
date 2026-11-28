@@ -15,11 +15,11 @@ async function bootstrap() {
 
   //Cấu hình Swagger
   const config = new DocumentBuilder()
-    .setTitle('Clinic Management System API')
-    .setDescription('API documentation for Clinic Management System')
+    .setTitle('Hospital Management System API')
+    .setDescription('Hệ Thống Quản Lý Bệnh Viện')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
-
   const document = SwaggerModule.createDocument(app, config);
 
   SwaggerModule.setup('api', app, document);
